@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # ---- build stage ----
-FROM node:20-alpine AS build
+FROM node:24.24.0-alpine AS build
 WORKDIR /app
 
 # better-sqlite3 needs build tools to compile its native binding
@@ -14,7 +14,7 @@ COPY . .
 RUN npm run build && npm prune --omit=dev
 
 # ---- runtime stage ----
-FROM node:20-alpine
+FROM node:24.24.0-alpine
 WORKDIR /app
 RUN apk add --no-cache tini && addgroup -S app && adduser -S app -G app
 
